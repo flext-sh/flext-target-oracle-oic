@@ -10,6 +10,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from flext_core import SettingsConfigDict
+
 from typing import TYPE_CHECKING, Annotated
 
 from flext_meltano import FlextMeltanoSettings, m
@@ -18,7 +20,7 @@ from flext_meltano import FlextMeltanoSettings, m
 class FlextTargetOracleOicSettings(FlextMeltanoSettings):
     """Oracle OIC target settings; fields under ``settings.TargetOracleOic.*``."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_TARGET_ORACLE_OIC_",
         env_nested_delimiter="__",
         extra="ignore",
