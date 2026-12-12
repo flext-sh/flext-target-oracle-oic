@@ -21,11 +21,8 @@ class TestsFlextTargetOracleOicCliEntrypoint:
     @staticmethod
     def test_console_drains_empty_stream_with_exit_zero() -> None:
         """Test console drains empty stream with exit zero."""
-        result = u.Cli.capture(
+        result = u.Cli.run(
             [c.TargetOracleOic.TARGET_NAME],
-            options=m.Cli.ProcessOptions(
-                remove_env_keys=("PYTHONPATH",),
-                input_data="",
-            ),
-        )
+            m.Cli.RunRequest(remove_env_keys=("PYTHONPATH",), input_data=""),
+        ).map(lambda output: output.stdout.strip())
         tm.ok(result)

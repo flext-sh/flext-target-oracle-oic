@@ -17,12 +17,9 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = ("FlextTargetOracleOicProtocolsConfig",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleOicProtocolsConfig": ".config",
+}
+__all__ = ("FlextTargetOracleOicProtocolsConfig",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTargetOracleOicProtocolsConfig": ".config"},
-    public_exports=__all__,
-    deferred_members=("FlextTargetOracleOicProtocolsConfig",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
