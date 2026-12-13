@@ -28,6 +28,6 @@ class TestsFlextTargetOracleOicCliEntrypoint:
                 input_data="",
                 check=False,
             ),
-        ).map(lambda output: output.stdout.strip())
+        )
         tm.ok(result)
         tm.ok(u.Cli.process_succeeded(result.value.outcome))
