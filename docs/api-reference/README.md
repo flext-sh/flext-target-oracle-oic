@@ -27,9 +27,9 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextTargetOracleOic`, `FlextTargetOracleOicCli`,
-  `FlextTargetOracleOicConfig`, `FlextTargetOracleOicConstants`,
-  `FlextTargetOracleOicModels`, `FlextTargetOracleOicProtocols` (+5 more)
+- Primary facades: `FlextTargetOracleOicVersion`, `FlextTargetOracleOicConfig`,
+  `FlextTargetOracleOicSettings`, `FlextTargetOracleOicService`,
+  `FlextTargetOracleOicCli`, `FlextTargetOracleOicConstants` (+5 more)
 - Generated module pages: `8`
 
 Back to [project docs](../index.md).
