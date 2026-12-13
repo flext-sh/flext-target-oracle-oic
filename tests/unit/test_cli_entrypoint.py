@@ -1,7 +1,7 @@
 """Tests for Oracle OIC target CLI entrypoint.
 
-Runs the REAL installed console script through the flext-cli SSOT runner
-(``u.Cli.capture``) with an empty Singer stream on stdin, exactly as an
+Runs the installed console script through the public flext-cli runner
+(``u.Cli.run``) with an empty Singer stream on stdin, exactly as an
 orchestrator invokes the target.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.
@@ -24,12 +24,10 @@ class TestsFlextTargetOracleOicCliEntrypoint:
         result = u.Cli.run(
             [c.TargetOracleOic.TARGET_NAME],
             m.Cli.RunRequest(
-                **dict(
-                    m.Cli.ProcessOptions(
-                        remove_env_keys=("PYTHONPATH",),
-                        input_data="",
-                    )
-                )
+                remove_env_keys=("PYTHONPATH",),
+                input_data="",
+                check=False,
             ),
         ).map(lambda output: output.stdout.strip())
         tm.ok(result)
+        tm.ok(u.Cli.process_succeeded(result.value.outcome))

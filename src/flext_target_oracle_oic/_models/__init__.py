@@ -15,12 +15,9 @@ if TYPE_CHECKING:
     from flext_target_oracle_oic._models.config import FlextTargetOracleOicModelsConfig
 
 
-__all__: tuple[str, ...] = ("FlextTargetOracleOicModelsConfig",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleOicModelsConfig": ".config",
+}
+__all__ = ("FlextTargetOracleOicModelsConfig",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTargetOracleOicModelsConfig": ".config"},
-    public_exports=__all__,
-    deferred_members=("FlextTargetOracleOicModelsConfig",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -19,16 +19,15 @@
   Typed
 - Project class: `integration`
 - Keywords: `data-loading`, `enterprise`, `etl`, `flext`, `singer`, `target`, `typed`
-- Main facades: `FlextTargetOracleOic`, `FlextTargetOracleOicCli`,
-  `FlextTargetOracleOicConfig`, `FlextTargetOracleOicConstants`,
-  `FlextTargetOracleOicModels`, `FlextTargetOracleOicProtocols`,
-  `FlextTargetOracleOicService`, `FlextTargetOracleOicSettings` (+3 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextTargetOracleOic`, `FlextTargetOracleOicCli`,
-  `FlextTargetOracleOicConfig`, `FlextTargetOracleOicConstants`,
-  `FlextTargetOracleOicModels`, `FlextTargetOracleOicProtocols`,
-  `FlextTargetOracleOicService`, `FlextTargetOracleOicSettings`,
-  `FlextTargetOracleOicTypes`, `FlextTargetOracleOicUtilities` (+5 more)
+- Main facades: `FlextTargetOracleOicVersion`, `FlextTargetOracleOicConfig`,
+  `FlextTargetOracleOicSettings`, `FlextTargetOracleOicService`,
+  `FlextTargetOracleOicCli`, `FlextTargetOracleOicConstants`,
+  `FlextTargetOracleOicModels`, `FlextTargetOracleOicProtocols` (+3 more)
+- Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `s`, `x`
+- Public symbol exports: `FlextTargetOracleOicVersion`, `FlextTargetOracleOicConfig`,
+  `config`, `FlextTargetOracleOicSettings`, `settings`, `FlextTargetOracleOicService`,
+  `target_oracle_oic`, `FlextTargetOracleOicCli`, `main`,
+  `FlextTargetOracleOicConstants` (+5 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 

@@ -20,18 +20,13 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleOicUtilitiesServiceRuntime": ".service_runtime",
+    "FlextTargetOracleOicUtilitiesSink": ".sink",
+}
+__all__ = (
     "FlextTargetOracleOicUtilitiesServiceRuntime",
     "FlextTargetOracleOicUtilitiesSink",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetOracleOicUtilitiesServiceRuntime": ".service_runtime",
-        "FlextTargetOracleOicUtilitiesSink": ".sink",
-    },
-    public_exports=__all__,
-    deferred_members=("FlextTargetOracleOicUtilitiesServiceRuntime",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

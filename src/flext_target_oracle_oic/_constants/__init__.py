@@ -17,12 +17,9 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = ("FlextTargetOracleOicConstantsBase",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleOicConstantsBase": ".base",
+}
+__all__ = ("FlextTargetOracleOicConstantsBase",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTargetOracleOicConstantsBase": ".base"},
-    public_exports=__all__,
-    deferred_members=("FlextTargetOracleOicConstantsBase",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
