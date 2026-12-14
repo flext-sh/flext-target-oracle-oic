@@ -6,12 +6,16 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from flext_meltano import FlextMeltanoTargetAbstractions
 
-from flext_target_oracle_oic import c, p, r
+import flext_target_oracle_oic
+from flext_target_oracle_oic import c
 from flext_target_oracle_oic._utilities import FlextTargetOracleOicUtilitiesSink
+
+if TYPE_CHECKING:
+    from flext_target_oracle_oic import p
 
 
 class FlextTargetOracleOic(FlextMeltanoTargetAbstractions):
@@ -30,7 +34,7 @@ class FlextTargetOracleOic(FlextMeltanoTargetAbstractions):
             Successful result confirming the target is ready.
 
         """
-        return r[bool].ok(value=True)
+        return flext_target_oracle_oic.r[bool].ok(value=True)
 
     @staticmethod
     def teardown() -> p.Result[bool]:
@@ -40,7 +44,7 @@ class FlextTargetOracleOic(FlextMeltanoTargetAbstractions):
             Successful result confirming the target is released.
 
         """
-        return r[bool].ok(value=True)
+        return flext_target_oracle_oic.r[bool].ok(value=True)
 
 
 __all__: list[str] = ["FlextTargetOracleOic"]

@@ -6,19 +6,19 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from flext_meltano import u
 
-from flext_target_oracle_oic import FlextTargetOracleOic, c, m, t
-from flext_target_oracle_oic._utilities import FlextTargetOracleOicUtilitiesSink
+import flext_target_oracle_oic
+
+if TYPE_CHECKING:
+    from flext_target_oracle_oic import t
+    from flext_target_oracle_oic._utilities import FlextTargetOracleOicUtilitiesSink
 
 
 class FlextTargetOracleOicUtilitiesServiceRuntime:
     """Service-runtime adapters used by the target-oracle-oic facade."""
-
-    class Target(m.Meltano.SingerTargetBase):
-        """Minimal Singer target used by the service facade."""
-
-        name = c.TargetOracleOic.TARGET_NAME
 
     @classmethod
     def create_sink(
@@ -41,8 +41,8 @@ class FlextTargetOracleOicUtilitiesServiceRuntime:
 
         """
         normalized_target_config = u.normalize_to_json_mapping(target_config)
-        return FlextTargetOracleOic.default_sink_class(
-            target=cls.Target(
+        return flext_target_oracle_oic.FlextTargetOracleOic.default_sink_class(
+            target=flext_target_oracle_oic.FlextTargetOracleOicSinger.Target(
                 config=u.json_dict_adapter().validate_python(normalized_target_config),
                 validate_config=False,
             ),

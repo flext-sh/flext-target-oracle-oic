@@ -6,9 +6,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-from flext_target_oracle_oic import FlextTargetOracleOicService
+import flext_target_oracle_oic
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class FlextTargetOracleOicCli:
@@ -27,7 +30,9 @@ class FlextTargetOracleOicCli:
 
         """
         _ = cls
-        exit_code: int = FlextTargetOracleOicService().cli_main(args)
+        exit_code: int = flext_target_oracle_oic.FlextTargetOracleOicService().cli_main(
+            args
+        )
         return exit_code
 
 
