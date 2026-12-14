@@ -10,7 +10,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import FlextTargetOracleOicService, c, tm
+import tests
+from tests import c
 
 
 class TestsFlextTargetOracleOicE2eSinks:
@@ -20,23 +21,23 @@ class TestsFlextTargetOracleOicE2eSinks:
     @c.Tests.MARK.parametrize("stream_name", c.Tests.STREAM_NAMES)
     def test_service_processes_records_per_stream(stream_name: str) -> None:
         """The service binds a sink per stream and drains its records."""
-        service = FlextTargetOracleOicService()
+        service = tests.FlextTargetOracleOicService()
         schema = {"properties": c.Tests.DEFAULT_PROPERTIES}
         for index in range(3):
             record = {
                 "id": f"{stream_name}-{index}",
                 "name": f"Record {index}",
             }
-            tm.ok(service.process_record(stream_name, record, schema))
-        tm.ok(
+            tests.tm.ok(service.process_record(stream_name, record, schema))
+        tests.tm.ok(
             service.process_record(stream_name, {"id": c.ProcessingMode.BATCH}, schema)
         )
-        tm.ok(service.flush(stream_name))
+        tests.tm.ok(service.flush(stream_name))
 
     @staticmethod
     def test_service_accepts_empty_record() -> None:
         """An empty record passes through the sink record hook."""
-        service = FlextTargetOracleOicService()
+        service = tests.FlextTargetOracleOicService()
         stream_name = c.Tests.STREAM_NAMES[0]
         schema = {"properties": c.Tests.DEFAULT_PROPERTIES}
-        tm.ok(service.process_record(stream_name, {}, schema))
+        tests.tm.ok(service.process_record(stream_name, {}, schema))
