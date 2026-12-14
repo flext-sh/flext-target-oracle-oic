@@ -5,7 +5,3 @@ SPDX-License-Identifier: MIT
 """
 
 from __future__ import annotations
-
-
-class FlextTargetOracleOicUtilitiesBase:
-    """Base utilities for flext-target-oracle-oic."""
