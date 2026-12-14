@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 from flext_meltano import FlextMeltanoConfig, m
 
@@ -34,10 +34,23 @@ class FlextTargetOracleOicConfig(FlextMeltanoConfig):
     ] = m.Meltano.MeltanoNamespace()
 
 
-config: FlextTargetOracleOicConfig = FlextTargetOracleOicConfig.fetch_global()
-"""Pre-instantiated frozen config singleton.
+if TYPE_CHECKING:
+    config: FlextTargetOracleOicConfig
 
-Exposed as ``from flext_target_oracle_oic import config``.
-"""
+
+def __getattr__(name: str) -> FlextTargetOracleOicConfig:
+    """Resolve the config singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "config":
+        return FlextTargetOracleOicConfig.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTargetOracleOicConfig", "config"]
