@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from flext_target_oracle_oic.constants import FlextTargetOracleOicConstants, c
     from flext_target_oracle_oic.models import FlextTargetOracleOicModels, m
     from flext_target_oracle_oic.protocols import FlextTargetOracleOicProtocols, p
+    from flext_target_oracle_oic.service_runtime import FlextTargetOracleOicSinger
     from flext_target_oracle_oic.target import FlextTargetOracleOic
     from flext_target_oracle_oic.typings import FlextTargetOracleOicTypes, t
     from flext_target_oracle_oic.utilities import FlextTargetOracleOicUtilities, u
@@ -49,6 +50,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextTargetOracleOicProtocols": ".protocols",
     "FlextTargetOracleOicService": ".api",
     "FlextTargetOracleOicSettings": "._settings",
+    "FlextTargetOracleOicSinger": ".service_runtime",
     "FlextTargetOracleOicTypes": ".typings",
     "FlextTargetOracleOicUtilities": ".utilities",
     "FlextTargetOracleOicVersion": ".__version__",
@@ -85,6 +87,7 @@ __all__ = (
     "FlextTargetOracleOicProtocols",
     "FlextTargetOracleOicService",
     "FlextTargetOracleOicSettings",
+    "FlextTargetOracleOicSinger",
     "FlextTargetOracleOicTypes",
     "FlextTargetOracleOicUtilities",
     "FlextTargetOracleOicVersion",

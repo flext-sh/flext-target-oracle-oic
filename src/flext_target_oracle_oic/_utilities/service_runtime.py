@@ -8,11 +8,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_meltano
 from flext_meltano import u
 
 import flext_target_oracle_oic
-from flext_target_oracle_oic import c
 
 if TYPE_CHECKING:
     from flext_target_oracle_oic import t
@@ -21,11 +19,6 @@ if TYPE_CHECKING:
 
 class FlextTargetOracleOicUtilitiesServiceRuntime:
     """Service-runtime adapters used by the target-oracle-oic facade."""
-
-    class Target(flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase):
-        """Minimal Singer target used by the service facade."""
-
-        name = c.TargetOracleOic.TARGET_NAME
 
     @classmethod
     def create_sink(
@@ -49,7 +42,7 @@ class FlextTargetOracleOicUtilitiesServiceRuntime:
         """
         normalized_target_config = u.normalize_to_json_mapping(target_config)
         return flext_target_oracle_oic.FlextTargetOracleOic.default_sink_class(
-            target=cls.Target(
+            target=flext_target_oracle_oic.FlextTargetOracleOicSinger.Target(
                 config=u.json_dict_adapter().validate_python(normalized_target_config),
                 validate_config=False,
             ),
