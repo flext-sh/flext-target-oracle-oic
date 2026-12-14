@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_target_oracle_oic
 import tests
 
 
@@ -28,7 +29,9 @@ class TestsFlextTargetOracleOicTarget:
     def test_service_creates_sink_per_stream() -> None:
         """The service builds the target's sink bound to each stream name."""
         service = tests.FlextTargetOracleOicService()
-        target = tests.u.TargetOracleOic.Target(config={}, validate_config=False)
+        target = flext_target_oracle_oic.FlextTargetOracleOicSinger.Target(
+            config={}, validate_config=False
+        )
         for stream_name in tests.c.Tests.STREAM_NAMES:
             schema = {"properties": tests.c.Tests.DEFAULT_PROPERTIES}
             sink = tests.FlextTargetOracleOic.default_sink_class(
