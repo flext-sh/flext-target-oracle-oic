@@ -10,6 +10,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
 from tests import c
 
@@ -17,7 +19,7 @@ from tests import c
 class TestsFlextTargetOracleOicCliEntrypoint:
     """Behavior contract for test_cli_entrypoint."""
 
-    pytestmark = c.Tests.MARK.slow
+    pytestmark = flext_infra.FlextInfraTestRunner.nodes.mark.slow
 
     @staticmethod
     def test_console_drains_empty_stream_with_exit_zero() -> None:

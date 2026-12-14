@@ -10,6 +10,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
 from tests import c
 
@@ -18,7 +20,9 @@ class TestsFlextTargetOracleOicE2eSinks:
     """Tests for the Oracle OIC Singer sink through the service facade."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize("stream_name", c.Tests.STREAM_NAMES)
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "stream_name", c.Tests.STREAM_NAMES
+    )
     def test_service_processes_records_per_stream(stream_name: str) -> None:
         """The service binds a sink per stream and drains its records."""
         service = tests.FlextTargetOracleOicService()

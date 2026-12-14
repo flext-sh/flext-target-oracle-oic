@@ -10,13 +10,15 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import flext_target_oracle_oic
 import tests
 from flext_target_oracle_oic import FlextTargetOracleOic
 from tests import u
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def target() -> FlextTargetOracleOic:
     """Provide ``target``.
 
