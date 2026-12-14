@@ -8,10 +8,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_meltano
 from flext_meltano import u
 
 import flext_target_oracle_oic
-from flext_target_oracle_oic import c, m
+from flext_target_oracle_oic import c
 
 if TYPE_CHECKING:
     from flext_target_oracle_oic import t
@@ -21,7 +22,7 @@ if TYPE_CHECKING:
 class FlextTargetOracleOicUtilitiesServiceRuntime:
     """Service-runtime adapters used by the target-oracle-oic facade."""
 
-    class Target(m.Meltano.SingerTargetBase):
+    class Target(flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase):
         """Minimal Singer target used by the service facade."""
 
         name = c.TargetOracleOic.TARGET_NAME

@@ -8,10 +8,14 @@ from __future__ import annotations
 
 from typing import override
 
-from flext_target_oracle_oic import m, t
+import flext_meltano
+
+from flext_target_oracle_oic import t
 
 
-class FlextTargetOracleOicUtilitiesSink(m.Meltano.SingerSinkBase):
+class FlextTargetOracleOicUtilitiesSink(
+    flext_meltano.FlextMeltanoSingerSdk.SingerSinkBase
+):
     """Sink for Oracle OIC streams; the stream identity is ``stream_name``."""
 
     @override
