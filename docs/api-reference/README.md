@@ -29,7 +29,7 @@ This section is generated from public exports and real docstrings.
 
 - Primary facades: `FlextTargetOracleOicVersion`, `FlextTargetOracleOicConfig`,
   `FlextTargetOracleOicSettings`, `FlextTargetOracleOicService`,
-  `FlextTargetOracleOicCli`, `FlextTargetOracleOicConstants` (+5 more)
-- Generated module pages: `8`
+  `FlextTargetOracleOicCli`, `FlextTargetOracleOicConstants` (+6 more)
+- Generated module pages: `9`
 
 Back to [project docs](../index.md).
