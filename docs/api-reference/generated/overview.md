@@ -22,14 +22,14 @@
 - Main facades: `FlextTargetOracleOicVersion`, `FlextTargetOracleOicConfig`,
   `FlextTargetOracleOicSettings`, `FlextTargetOracleOicService`,
   `FlextTargetOracleOicCli`, `FlextTargetOracleOicConstants`,
-  `FlextTargetOracleOicModels`, `FlextTargetOracleOicProtocols` (+3 more)
+  `FlextTargetOracleOicModels`, `FlextTargetOracleOicProtocols` (+4 more)
 - Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `s`, `x`
 - Public symbol exports: `FlextTargetOracleOicVersion`, `FlextTargetOracleOicConfig`,
   `config`, `FlextTargetOracleOicSettings`, `settings`, `FlextTargetOracleOicService`,
   `target_oracle_oic`, `FlextTargetOracleOicCli`, `main`,
-  `FlextTargetOracleOicConstants` (+5 more)
+  `FlextTargetOracleOicConstants` (+6 more)
 - Exported module shortcuts: *none*
-- Generated module pages: `8`
+- Generated module pages: `9`
 
 ## Next Pages
 
