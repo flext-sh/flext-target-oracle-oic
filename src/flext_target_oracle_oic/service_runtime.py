@@ -6,20 +6,15 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
-import flext_meltano
+from flext_meltano import FlextMeltanoSingerSdk
 
 from flext_target_oracle_oic import c
-
-if TYPE_CHECKING:
-    pass
 
 
 class FlextTargetOracleOicSinger:
     """Native target classes loaded by the sink factory."""
 
-    class Target(flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase):
+    class Target(FlextMeltanoSingerSdk.SingerTargetBase):
         """Minimal Singer target used by the service facade."""
 
         name = c.TargetOracleOic.TARGET_NAME

@@ -8,14 +8,12 @@ from __future__ import annotations
 
 from typing import override
 
-import flext_meltano
+from flext_meltano import FlextMeltanoSingerSdk
 
 from flext_target_oracle_oic import t
 
 
-class FlextTargetOracleOicUtilitiesSink(
-    flext_meltano.FlextMeltanoSingerSdk.SingerSinkBase
-):
+class FlextTargetOracleOicUtilitiesSink(FlextMeltanoSingerSdk.SingerSinkBase):
     """Sink for Oracle OIC streams; the stream identity is ``stream_name``."""
 
     @override
@@ -34,15 +32,22 @@ class FlextTargetOracleOicUtilitiesSink(
         record: t.MutableJsonMapping,
         context: t.MutableJsonMapping,
     ) -> None:
-        """Log incoming record metadata for the sink's stream.
+        """Refuse the record: this target has no store yet.
+
+        Accepting it would move the saved position past a record that exists nowhere,
+        and no later run would send it again (ADR-006).
 
         Args:
             record: Raw record mapping received for the stream.
             context: Singer record context supplied by the target pipeline.
 
+        Raises:
+            NotImplementedError: Always; no record can be stored.
+
         """
-        _ = context
-        self.logger.debug("Processing OIC record: %s", record.keys())
+        _ = record, context
+        msg = f"target-oracle-oic has no store; it refused a {self.stream_name} record"
+        raise NotImplementedError(msg)
 
 
 __all__: list[str] = ["FlextTargetOracleOicUtilitiesSink"]
