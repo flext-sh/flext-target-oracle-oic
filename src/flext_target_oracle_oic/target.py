@@ -10,8 +10,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from flext_meltano import FlextMeltanoTargetAbstractions
 
-import flext_target_oracle_oic
-from flext_target_oracle_oic import c
+from flext_target_oracle_oic import c, r
 from flext_target_oracle_oic._utilities import FlextTargetOracleOicUtilitiesSink
 
 if TYPE_CHECKING:
@@ -34,7 +33,7 @@ class FlextTargetOracleOic(FlextMeltanoTargetAbstractions):
             Successful result confirming the target is ready.
 
         """
-        return flext_target_oracle_oic.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
     @staticmethod
     def teardown() -> p.Result[bool]:
@@ -44,7 +43,7 @@ class FlextTargetOracleOic(FlextMeltanoTargetAbstractions):
             Successful result confirming the target is released.
 
         """
-        return flext_target_oracle_oic.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
 
 __all__: list[str] = ["FlextTargetOracleOic"]

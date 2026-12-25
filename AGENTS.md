@@ -19,7 +19,7 @@ dependency fan-in of the connectors.
 src/flext_target_oracle_oic/
 ├── api.py            # FlextTargetOracleOicService(FlextMeltanoTargetServiceBase)
 ├── target.py         # FlextTargetOracleOic(FlextMeltanoTargetAbstractions)
-│                     # — per-stream OIC sinks
+│                     # — declares the sink class
 ├── cli.py            # FlextTargetOracleOicCli + main entry point
 ├── constants.py typings.py protocols.py models.py utilities.py   # AUTO-GENERATED facets
 ├── _config.py _settings.py   # private config/settings
@@ -29,15 +29,16 @@ src/flext_target_oracle_oic/
 
 ## Code Map
 
-| Symbol                        | Kind  | Location    | Role                                                                       |
-| ----------------------------- | ----- | ----------- | -------------------------------------------------------------------------- |
-| `FlextTargetOracleOicService` | class | `api.py`    | `FlextMeltanoTargetServiceBase`                                            |
-| `FlextTargetOracleOic`        | class | `target.py` | `FlextMeltanoTargetAbstractions`; maps named OIC streams → dedicated sinks |
+| Symbol                        | Kind  | Location    | Role                                                      |
+| ----------------------------- | ----- | ----------- | --------------------------------------------------------- |
+| `FlextTargetOracleOicService` | class | `api.py`    | `FlextMeltanoTargetServiceBase`                           |
+| `FlextTargetOracleOic`        | class | `target.py` | `FlextMeltanoTargetAbstractions`; declares the sink class |
 
 ## Conventions (specific to this package)
 
-- Named OIC streams map to **dedicated sink classes** in `target.py`; supporting
-  logic lives in `_utilities/`.
+- **This target has no store yet.** One sink class serves every stream and refuses each
+  record, so the command exits 1 and returns no position (ADR-006). It succeeds only on
+  a stream without records. Add the store in `_utilities/sink.py` when a consumer exists.
 - Config/settings canonical pattern: ADR-005 (SSOT) and ADR-024 (DI config contract).
 - Codemod governance (ast-grep + make mod): ADR-014.
 

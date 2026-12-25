@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_target_oracle_oic
+from flext_target_oracle_oic import FlextTargetOracleOicService
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -30,9 +30,7 @@ class FlextTargetOracleOicCli:
 
         """
         _ = cls
-        exit_code: int = flext_target_oracle_oic.FlextTargetOracleOicService().cli_main(
-            args
-        )
+        exit_code: int = FlextTargetOracleOicService().cli_main(args)
         return exit_code
 
 
